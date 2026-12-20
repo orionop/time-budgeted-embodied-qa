@@ -7,8 +7,7 @@ Vision-language navigation stack for the
 
 A robot in an unknown indoor environment is asked a question in natural language, such as how many of an object
 there are or which one is meant. It has to explore, build a map of what it sees and answer within a time budget.
-This repository holds the challenge AI module that does this. It is one part of a larger project on multi-robot
-question answering under a time budget; the allocation and stopping work is not part of this repository.
+This repository holds the challenge AI module that does this.
 
 ## Method
 
@@ -20,12 +19,6 @@ question ─► question router ─┬─► numerical              counts match
 sensors ─► open-vocabulary detector ─► 3D semantic mapping ─► semantic map
                                         exploration planner ─► waypoints
 ```
-
-| Question type | Status |
-|---|---|
-| Numerical | Implemented |
-| Object reference | Implemented |
-| Instruction following | Partial: reaches landmarks, no "avoid" or "via" route planning |
 
 ## Repository layout
 
