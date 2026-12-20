@@ -71,12 +71,12 @@ cd ~                     # clone into the home dir -> /home/swarnav/nevla-vln
 gh auth login            # GitHub.com -> HTTPS -> login via browser
 gh auth setup-git
 
-git clone --recurse-submodules https://github.com/orionop/nevla-vln.git
+git clone --recurse-submodules https://github.com/orionop/time-budgeted-embodied-qa.git
 cd ~/nevla-vln
 ```
 
 Alternative without `gh` (use a Personal Access Token):
-`git clone --recurse-submodules https://<PAT>@github.com/orionop/nevla-vln.git`
+`git clone --recurse-submodules https://<PAT>@github.com/orionop/time-budgeted-embodied-qa.git`
 
 The `autonomy_stack_mecanum_wheel_platform` submodule is public and clones over
 HTTPS automatically (`.gitmodules` is HTTPS).

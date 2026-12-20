@@ -29,3 +29,12 @@ vla3d/
 *.zip
 eval_harness/objref_candidates.json
 eval_harness/viz/
+
+# Internal notes (kept locally)
+CLAUDE.md
+notes.txt
+
+# Keys
+*.pem
+*.key
+*.p12
