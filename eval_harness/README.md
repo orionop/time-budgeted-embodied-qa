@@ -13,7 +13,7 @@ scheme.
 - `ground_truth.json` — generated. 15 scenes:
   - `numerical.answer` — exact integer (from PDF text). **Complete.**
   - `instruction_following[*].trajectory_ply` — reference path. **Complete.**
-  - `object_reference[*].gt_bbox` — **null, pending VLA-3D** (see below).
+  - `object_reference[*].gt_bbox` — from VLA-3D (see below).
 - `scoring.py` — scorers: `score_numerical` (0/1), `score_object_reference`
   (3D AABB IoU → 0-2), trajectory distances `dtw_distance` / `discrete_frechet`
   and `instruction_similarity` (proxy for the /6 type).

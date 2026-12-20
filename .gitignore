@@ -38,3 +38,6 @@ notes.txt
 *.pem
 *.key
 *.p12
+
+# Internal checklist (kept locally)
+PERCEPTION.md

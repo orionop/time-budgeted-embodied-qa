@@ -148,13 +148,12 @@ Goal: run SysNav's detection + 3D semantic mapping so `/object_nodes_list` is
 populated, and the handlers answer from the **real map** (counts, object boxes,
 located landmarks) instead of fallbacks. The orchestrator already subscribes
 conditionally — once a publisher exists it uses it automatically, no code change.
-Design + remaining gaps: see `PERCEPTION.md`.
 
 Models (from the Colab sizing): **`yolov8x-worldv2` + `sam2.1_b` @ imgsz 960**,
 detector prompted with our `config/challenge_classes.yaml`. Combined ≈ 2.3 GB —
 fits 6 GB with the sim; latency (not VRAM) is the constraint.
 
-### 5.1 Message interfaces — ✅ in the image
+### 5.1 Message interfaces
 `tare_planner` msgs (`ObjectNodeList`, …) build with the image. After `git pull` +
 rebuild, verify the type resolves and the orchestrator subscribes:
 

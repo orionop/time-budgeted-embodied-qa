@@ -14,7 +14,7 @@ This repository holds the challenge AI module that does this.
 ```
 question ─► question router ─┬─► numerical              counts matching instances in the semantic map
                              ├─► object reference       resolves the referred object, with VLM attribute checks
-                             └─► instruction following  locates landmarks and streams waypoints
+                             └─► instruction following  plans a route past the named landmarks
 
 sensors ─► open-vocabulary detector ─► 3D semantic mapping ─► semantic map
                                         exploration planner ─► waypoints
