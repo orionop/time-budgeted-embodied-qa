@@ -1,39 +1,81 @@
-# Time-Budgeted Embodied Question Answering
+<p align="center">
+  <img src="assets/cover.webp" width="100%" alt="Robots exploring a floor plan to answer how many chairs there are, with a time budget and a choice between exploring and answering">
+  <br>
+  <sub>Asked a question under a time budget, the robots explore or commit to an answer</sub>
+</p>
 
-Vision-language navigation stack for the
-[CMU Vision-Language-Navigation Challenge 2026](https://www.ai-meets-autonomy.com/cmu-vln-challenge).
+<h1 align="center">Time-Budgeted Embodied Question Answering</h1>
 
-[Project page](https://anuragshetye.com/research/vln)
+<p align="center">Vision-language navigation stack for the CMU VLN Challenge 2026</p>
+
+<h3 align="center">Anurag Shetye<sup>*1</sup>,&nbsp; Swarnav Halder<sup>*2</sup>,&nbsp; Arpita Sinha<sup>1</sup></h3>
+
+<p align="center">
+  <sup>1</sup>Centre for Systems and Control, Indian Institute of Technology Bombay<br>
+  <sup>2</sup>Department of Mechanical Engineering, Indian Institute of Technology Bhubaneswar<br>
+  <sup>*</sup>Equal contribution
+</p>
+
+<p align="center">
+  <a href="https://anuragshetye.com/research/vln">Project page</a>
+  &nbsp;·&nbsp;
+  <a href="#method">Method</a>
+  &nbsp;·&nbsp;
+  <a href="#installation">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="#running">Running</a>
+  &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
 
 A robot in an unknown indoor environment is asked a question in natural language, such as how many of an object
-there are or which one is meant. It has to explore, build a map of what it sees and answer within a time budget.
-This repository holds the challenge AI module that does this.
+there are or which one is meant. It has to explore, build a map of what it sees and answer within ten minutes.
+This repository holds the AI module that does this for the
+[CMU Vision-Language-Navigation Challenge 2026](https://www.ai-meets-autonomy.com/cmu-vln-challenge).
 
 ## Method
 
-```
-question ─► question router ─┬─► numerical              counts matching instances in the semantic map
-                             ├─► object reference       resolves the referred object, with VLM attribute checks
-                             └─► instruction following  plans a route past the named landmarks
+<p align="center">
+  <img src="assets/pipeline.webp" width="100%" alt="Pipeline from question and sensors to the three question handlers">
+</p>
 
-sensors ─► open-vocabulary detector ─► 3D semantic mapping ─► semantic map
-                                        exploration planner ─► waypoints
-```
+An open-vocabulary detector and 3D semantic mapping build a map of objects while an exploration planner moves the
+robot. A router sends the question to one of three handlers, which answer from the map.
+
+| Question type | Example | How it is answered |
+|---|---|---|
+| Numerical | How many sofas are below a window? | Merges duplicate detections, then counts the objects that satisfy the relation |
+| Object reference | Find the pillow closest to the book on the stool. | Ranks candidates by geometry and checks their images with a vision-language model |
+| Instruction following | Take the path between the two columns, and stop at the tray on the table. | Finds the landmarks in order and plans a route around the regions to avoid |
+
+**Time budget.** The robot answers when exploration finishes or the map stops growing. After seven minutes it answers
+from the map it has.
+
+**Regions to avoid.** When a straight path passes too close to a forbidden region, the planner adds a waypoint that
+bends the route around it.
+
+<p align="center">
+  <img src="assets/route.webp" width="70%" alt="Planned route bending around a region to avoid">
+  <br>
+  <sub>Output of the route planner on an example layout</sub>
+</p>
+
+The router classifies all 75 training questions of the challenge correctly.
 
 ## Repository layout
 
 ```
 ai_module/
-├── src/vln_orchestrator/   question routing, reasoning, handlers, exploration and tests
-├── src/vlm_node/           VLM exploration coordinator
+├── src/vln_orchestrator/   question routing, reasoning, handlers and tests
+├── src/vlm_node/           exploration coordinator
 ├── src/tare_planner/       exploration planner
 ├── src/dummy_vlm/          organisers' reference module
-├── vendor/sysnav/          semantic mapping from SysNav
+├── vendor/sysnav/          semantic mapping
 ├── docker/                 AI module image
-└── PC_SETUP.md             full bring-up on a Linux and NVIDIA machine
-autonomy_stack_mecanum_wheel_platform/   base autonomy and simulator (submodule)
+└── PC_SETUP.md             full setup on a Linux and NVIDIA machine
+autonomy_stack_mecanum_wheel_platform/   base autonomy and simulator
 docker/                     compose files for the full system
-eval_harness/               proxy scorers for the training scenes
+eval_harness/               scorers for the training scenes
 questions/                  challenge training questions
 ```
 
@@ -43,9 +85,7 @@ Requirements: Docker with Compose v2, an NVIDIA GPU and the NVIDIA Container Too
 
 ```bash
 git clone --recurse-submodules https://github.com/orionop/time-budgeted-embodied-qa.git
-cd time-budgeted-embodied-qa
-cp .env.example .env        # add your VLM provider key; .env is never committed
-cd docker
+cd time-budgeted-embodied-qa/docker
 docker compose -f compose_gpu.yml up --build -d
 ```
 
@@ -53,15 +93,28 @@ docker compose -f compose_gpu.yml up --build -d
 
 ## Running
 
-Inside the AI module container:
+Start the simulator in the system container:
 
 ```bash
-ros2 launch vln_orchestrator full_system.launch.py scenario:=indoor
+docker exec -it iros2026_system bash
+/home/docker/autonomy_stack_mecanum_wheel_platform/system_simulation.sh
 ```
 
-## Tests
+Start the AI module in its own container, with a key for the vision-language model:
 
-The reasoning code does not depend on ROS and can be tested anywhere:
+```bash
+docker exec -it iros2026_ai_module bash
+export GEMINI_API_KEY=<your_key>
+ros2 launch vln_orchestrator full_system.launch.py
+```
+
+Ask a question from another terminal in the same container:
+
+```bash
+ros2 topic pub --once /challenge_question std_msgs/msg/String "{data: 'How many chairs are there'}"
+```
+
+The reasoning code does not need ROS, so its tests run anywhere:
 
 ```bash
 cd ai_module/src/vln_orchestrator
@@ -72,10 +125,10 @@ python3 -m pytest test
 
 - Task, simulator, base autonomy and questions: the
   [CMU VLN Challenge 2026](https://github.com/Yuxin916/CMU-VLN-Challenge-2026) organisers, whose repository this
-  one is built on. See their README for the task specification and scoring.
+  one is built on.
 - Semantic mapping and VLM reasoning: [SysNav](https://github.com/zwandering/SysNav) (BSD 3-Clause, see
   `ai_module/vendor/sysnav/`).
 
-## Licence
+## License
 
-[Apache 2.0](LICENSE). Vendored code keeps its own licence.
+Apache 2.0, see `LICENSE`. Vendored code keeps its own license.

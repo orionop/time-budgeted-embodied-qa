@@ -18,9 +18,8 @@ pipeline (semantic mapping + VLM, adapted from SysNav) and call back into the
 node's publish_* helpers. Per challenge rules the system is relaunched per
 question, so there is no cross-question state to manage here.
 
-NOTE: handler internals are scaffolded (safe fallback answers + TODO hooks).
-Perception wiring lands once the SysNav semantic_mapping / vlm_node modules are
-vendored into ai_module on the Jazzy box.
+Without a semantic map the handlers publish a safe fallback answer, so the node
+always responds.
 """
 from __future__ import annotations
 

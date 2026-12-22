@@ -253,7 +253,7 @@ docker exec -it iros2026_system bash
 #      delay so SAM2 is warm). Export the key for vlm_node + our VLM path.
 docker exec -it iros2026_ai_module bash
 export GEMINI_API_KEY=<your_key>
-ros2 launch vln_orchestrator full_system.launch.py scenario:=indoor
+ros2 launch vln_orchestrator full_system.launch.py
 ```
 ```bash
 # T3 — ask
@@ -275,8 +275,8 @@ ros2 run semantic_mapping semantic_mapping_node --ros-args -p use_sim_time:=true
 export GEMINI_API_KEY=<your_key>
 ros2 launch vlm_node vlm_node_sim.launch use_sim_time:=true
 # T5 TARE + room segmentation
-ros2 launch tare_planner explore_world_sim.launch scenario:=indoor &
-ros2 launch tare_planner room_segmentation.launch scenario:=indoor
+ros2 launch tare_planner explore_world_sim.launch scenario:=matterport_sim &
+ros2 launch tare_planner room_segmentation.launch scenario:=matterport_sim
 # T6 orchestrator
 ros2 run vln_orchestrator orchestrator --ros-args -p external_exploration:=true -p use_sim_time:=true
 # T7 ask (as above)

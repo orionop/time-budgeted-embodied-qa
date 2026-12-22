@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
 """Instruction-following handler (/6) — drive an ordered, constraint-respecting path.
 
-Wired so far:
   1. Parse the command into ORDERED sub-goals + via/avoid constraints
-     (reasoning.instruction_parser — pure logic, validated on all 30 training cmds).
-
-Wired so far (perception-gated):
+     (reasoning.instruction_parser).
   2. Localise each ordered landmark in the semantic map (SemanticMap.locate).
-  3. Stream the resulting (x, y) sequence to /way_point_with_heading via the
-     node's arrival-advancing streamer (reach ~1.0 m; cf. pubPathWaypoints).
-
-Still pending (needs SysNav route_planner on the GPU box):
-  - obstacle-aware path planning between landmarks and honouring avoid/via
-    regions; we currently send straight-line landmark waypoints in order.
+  3. Add detour waypoints around avoid regions (reasoning.route).
+  4. Stream the (x, y) sequence to /way_point_with_heading; the base autonomy
+     handles obstacle avoidance between waypoints.
 
 Scored 0-6 with partial credit; penalties for wrong order / missed / forbidden.
 """

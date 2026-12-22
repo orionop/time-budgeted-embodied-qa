@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """Object-reference handler (/2) — locate one unique object, publish its 3D bbox.
 
-Wired so far:
   1. Decompose the question into target/attributes/spatial/anchor/region
-     (reasoning.decomposition — heuristic now, VLM when a key is present).
-
-Pending perception on the Jazzy box (documented hooks below):
-  2. Explore; build semantic map of candidate instances (SysNav semantic_mapping).
-  3. Verify candidates with reasoning.verification.verify_candidate (VLM + image),
-     select the single best match.
-  4. publish_object_marker(bbox, label) — CUBE; its center doubles as a waypoint.
+     (reasoning.decomposition, VLM when a key is present, heuristic otherwise).
+  2. Rank candidate instances from the semantic map by geometry.
+  3. Verify candidates' saved crops with the VLM and select the first match.
+  4. publish_object_marker(bbox, label): a CUBE whose center doubles as a waypoint.
 
 Scored by 3D bbox IoU with GT (0-2).
 """

@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Numerical handler (/1) — answer "how many / count" questions.
 
-Wired so far:
   1. Decompose the question into target/attributes/spatial/anchor/region
-     (reasoning.decomposition — heuristic now, VLM when a key is present).
-  2. Counting logic (reasoning.counting) filters semantic-map instances by
-     class + attributes + spatial relation and returns the count.
-
-Pending perception on the Jazzy box (documented hook below):
-  - Source the live 3D instances from the semantic map (SysNav semantic_mapping)
-    and the VLM attribute check; feed them into count_matching().
+     (reasoning.decomposition, VLM when a key is present, heuristic otherwise).
+  2. Filter semantic-map instances by class and spatial relation
+     (reasoning.counting).
+  3. Check the candidates' saved crops with the VLM when the question carries an
+     attribute or a relation (reasoning.verification).
 
 Scored 0/1 by exact match, so calibration of the count matters more than recall.
 """
