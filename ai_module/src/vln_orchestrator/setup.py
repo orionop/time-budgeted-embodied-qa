@@ -19,7 +19,7 @@ setup(
     zip_safe=True,
     maintainer="Anurag",
     maintainer_email="anuragshetye@gmail.com",
-    description="CMU VLN Challenge 2026 AI module orchestrator (replaces dummy_vlm).",
+    description="CMU VLN Challenge 2026 AI module orchestrator.",
     license="BSD-3-Clause",
     tests_require=["pytest"],
     entry_points={

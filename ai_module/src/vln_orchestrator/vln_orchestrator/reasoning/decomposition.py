@@ -6,8 +6,7 @@ Two paths:
   - VLMDecomposer.decompose(): authoritative, uses the VLM with a structured
     schema (prompt adapted from SysNav vlm_node instruction decomposition, BSD-3).
   - heuristic_decompose(): ROS/VLM-free rule-based extraction. Used as a fast
-    offline fallback AND as the thing we can unit-test on all 30 object-reference
-    training questions without an API key.
+    offline fallback, and testable without an API key.
 
 Fields mirror SysNav's decomposition so the downstream verification prompts line
 up: target object, its attributes, a spatial relation to an anchor, a region

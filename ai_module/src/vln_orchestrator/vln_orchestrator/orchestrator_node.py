@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""VLN Orchestrator node — replaces dummy_vlm.
+"""VLN Orchestrator node.
 
-Implements the challenge I/O contract (see ai_module/src/dummy_vlm/src/dummyVLM.cpp):
+Implements the input and output topics of the challenge:
 
   Subscribes:
     /challenge_question   std_msgs/String     - the question to answer (1 Hz)
@@ -50,7 +50,7 @@ class VLNOrchestrator(Node):
         self.create_subscription(String, "/challenge_question", self._on_question, 5)
         self.create_subscription(Odometry, "/state_estimation", self._on_pose, 5)
 
-        # --- publishers (exact topics/types from dummyVLM.cpp) ---
+        # --- publishers ---
         self._numerical_pub = self.create_publisher(Int32, "/numerical_response", 5)
         self._marker_pub = self.create_publisher(Marker, "/selected_object_marker", 5)
         self._waypoint_pub = self.create_publisher(Pose2D, "/way_point_with_heading", 5)
@@ -308,7 +308,7 @@ class VLNOrchestrator(Node):
         self.get_logger().info(f"-> /numerical_response {int(value)}")
 
     def publish_object_marker(self, bbox: dict, label: str, obj_id: int = 0) -> None:
-        """bbox: {cx,cy,cz,l,w,h,heading} in the map frame (see dummyVLM CUBE)."""
+        """bbox: {cx,cy,cz,l,w,h,heading} in the map frame."""
         m = Marker()
         m.header.frame_id = "map"
         m.header.stamp = self.now_msg()
@@ -338,8 +338,7 @@ class VLNOrchestrator(Node):
 
     def stream_waypoints(self, points: list) -> None:
         """Queue an ordered list of (x, y) waypoints and publish the first; the
-        rest are advanced in _on_pose as the vehicle reaches each (cf. the
-        sequential pubPathWaypoints behaviour of dummyVLM)."""
+        rest are advanced in _on_pose as the vehicle reaches each."""
         self._wp_queue = [(float(x), float(y)) for x, y in points]
         if self._wp_queue:
             x, y = self._wp_queue[0]

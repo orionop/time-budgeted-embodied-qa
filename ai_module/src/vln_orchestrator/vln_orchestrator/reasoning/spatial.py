@@ -8,7 +8,7 @@ the object-reference candidate ranking call these to adjudicate relations like
 "under the window", "on the table", "between the two columns", "farthest from
 the columns".
 
-Box convention matches the Marker fields in dummyVLM.cpp and eval_harness.scoring:
+Box convention matches the fields of the published Marker:
 a box is a dict with center (cx, cy, cz) and full extents (l, w, h) in meters,
 l along x, w along y, h along z. Heading is ignored (axis-aligned approximation),
 consistent with the scoring proxy.

@@ -11,8 +11,7 @@ decompose the command into ordered SubGoals of four kinds:
          landmarks                                "go between A and B", "pass by X")
   AVOID  forbidden region                        ("avoid[ing] the path between A and B")
 
-This is pure logic (no ROS / VLM) so it can be unit-tested off-robot against all
-30 instruction-following training questions. A VLM refinement can override this
+This is pure logic (no ROS / VLM), so it can be tested off-robot. A VLM refinement can override this
 later, but the rule-based parser is a strong, debuggable default.
 """
 from __future__ import annotations

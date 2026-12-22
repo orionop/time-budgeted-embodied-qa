@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 """Question classification for the CMU VLN Challenge 2026.
 
-The base `dummyVLM.cpp` routes purely on the prefixes "Find"/"How many". That is
-INSUFFICIENT for the real question set in questions/questions.json, which also
-contains:
-  - numerical questions starting with "Count ..." (e.g. chinese_room Q1)
-  - object-reference questions starting with "The ..." (e.g. japanese_room Q2/Q3,
-    loft Q2) with no leading "Find"
-
-Both would be mis-routed to instruction-following by the naive prefix check. This
-module classifies robustly and is validated against all 75 training questions
-(see test/test_question_router.py). Pure-python, no ROS dependency, so it can be
-unit-tested off-robot.
+Questions do not always start with "Find" or "How many": numerical ones can start with
+"Count ...", and object references with "The ...". The cues are therefore matched in
+order of how unambiguous they are. Pure Python, no ROS dependency.
 """
 from __future__ import annotations
 

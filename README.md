@@ -69,14 +69,11 @@ ai_module/
 ├── src/vln_orchestrator/   question routing, reasoning, handlers and tests
 ├── src/vlm_node/           exploration coordinator
 ├── src/tare_planner/       exploration planner
-├── src/dummy_vlm/          organisers' reference module
 ├── vendor/sysnav/          semantic mapping
 ├── docker/                 AI module image
 └── PC_SETUP.md             full setup on a Linux and NVIDIA machine
 autonomy_stack_mecanum_wheel_platform/   base autonomy and simulator
 docker/                     compose files for the full system
-eval_harness/               scorers for the training scenes
-questions/                  challenge training questions
 ```
 
 ## Installation
@@ -93,7 +90,7 @@ docker compose -f compose_gpu.yml up --build -d
 
 ## Running
 
-Start the simulator in the system container:
+The simulator and its scene come in the challenge organisers' Docker image. Start it in the system container:
 
 ```bash
 docker exec -it iros2026_system bash
@@ -120,6 +117,25 @@ The reasoning code does not need ROS, so its tests run anywhere:
 cd ai_module/src/vln_orchestrator
 python3 -m pytest test
 ```
+
+### Using your own robot
+
+The AI module only talks to the robot through ROS 2 topics, so it can run without the simulator.
+
+| Direction | Topic | Content |
+|---|---|---|
+| In | `/camera/image` | 360° camera image |
+| In | `/registered_scan` | Lidar points in the map frame |
+| In | `/state_estimation`, `/state_estimation_at_scan` | Robot pose, and the pose at the time of the scan |
+| In | `/terrain_map`, `/terrain_map_ext` | Local terrain map from the base autonomy |
+| In | `/challenge_question` | The question |
+| Out | `/way_point`, `/way_point_with_heading` | Where the robot should drive |
+| Out | `/numerical_response`, `/selected_object_marker` | The answer: a number or a box around the object |
+
+1. Set the camera model and its position relative to the lidar in
+   `ai_module/vendor/sysnav/semantic_mapping/semantic_mapping/cloud_image_fusion.py`.
+2. List the objects of your environment in `ai_module/src/vln_orchestrator/config/challenge_classes.yaml`.
+3. Set the area to explore with `boundary_file:=<file.ply>` when launching `full_system.launch.py`.
 
 ## Acknowledgements
 

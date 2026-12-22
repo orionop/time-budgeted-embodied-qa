@@ -6,7 +6,7 @@
   <description>
     CMU VLN Challenge 2026 AI module: classifies the challenge question and
     dispatches to the numerical / object-reference / instruction-following
-    pipelines. Replaces dummy_vlm.
+    pipelines.
   </description>
   <maintainer email="anuragshetye@gmail.com">Anurag</maintainer>
   <license>BSD-3-Clause</license>

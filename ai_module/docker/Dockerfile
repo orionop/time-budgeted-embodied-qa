@@ -81,7 +81,6 @@ USER docker
 
 # ---------------------------------------------------------------------------
 # Sources (change often -> after the dep layer).
-#   dummy_vlm        : reference/fallback
 #   vln_orchestrator : our entry node (challenge-output answerer)
 #   tare_planner     : SysNav's full exploration planner (C++ + room_segmentation
 #                      + msgs + vendored OR-Tools .so)
@@ -89,7 +88,6 @@ USER docker
 #   semantic_mapping : SysNav perception (detection_node + semantic_mapping_node),
 #                      vendored + adapted (.pt detector instead of TensorRT engine)
 # ---------------------------------------------------------------------------
-COPY src/dummy_vlm /home/docker/ai_module/src/dummy_vlm
 COPY src/vln_orchestrator /home/docker/ai_module/src/vln_orchestrator
 COPY src/tare_planner /home/docker/ai_module/src/tare_planner
 COPY src/vlm_node /home/docker/ai_module/src/vlm_node
@@ -125,7 +123,7 @@ RUN /bin/bash -c "\
     export MAKEFLAGS='-j2' && export CMAKE_BUILD_PARALLEL_LEVEL=2 && \
     colcon build --symlink-install --parallel-workers 1 \
       --cmake-args -DCMAKE_BUILD_TYPE=Release \
-      --packages-select tare_planner dummy_vlm vln_orchestrator vlm_node semantic_mapping"
+      --packages-select tare_planner vln_orchestrator vlm_node semantic_mapping"
 
 # Ensure the updated install is sourced in every new shell, and that the vendored
 # OR-Tools shared lib (linked by tare_planner's tsp_solver) is on the runtime

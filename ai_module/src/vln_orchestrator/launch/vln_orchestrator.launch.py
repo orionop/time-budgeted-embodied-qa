@@ -1,6 +1,5 @@
-"""Launch the VLN orchestrator node (replaces dummy_vlm.launch).
+"""Launch the VLN orchestrator node.
 
-In the system startup script, launch this instead of dummy_vlm:
     ros2 launch vln_orchestrator vln_orchestrator.launch.py
 """
 from launch import LaunchDescription

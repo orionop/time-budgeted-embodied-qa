@@ -14,9 +14,9 @@ Nodes:
   tare_planner + room_seg   semantic exploration -> /way_point   (after delay)
   vln_orchestrator          challenge answerer (external_exploration=true)
 
-All nodes use sim time so they share one clock (avoids detection/odom desync).
+All nodes use the wall clock, because the simulator publishes no /clock.
 
-Args: scenario (default indoor), explore_delay_s (default 75),
+Args: scenario (default matterport_sim), explore_delay_s (default 75),
       object_file (detector/mapper vocabulary).
 """
 import os
